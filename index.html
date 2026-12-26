@@ -1,44 +1,262 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-GT">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YoArreglo — Documentos Legales</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoArreglo: técnicos para tu casa en Guatemala</title>
+<meta name="description" content="Encuentra plomeros, electricistas, albañiles, herreros y jardineros cerca de ti. Compara precios y reseñas, y reserva desde tu teléfono.">
+<link rel="canonical" href="https://yoarreglo.app/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="YoArreglo — Documentos Legales">
+<meta property="og:title" content="Arregla tu casa con un técnico cerca de ti">
+<meta property="og:description" content="Encuentra plomeros, electricistas, albañiles, herreros y jardineros en Guatemala. Compara precios y reseñas, y reserva desde tu teléfono.">
+<meta property="og:url" content="https://yoarreglo.app/">
 <meta property="og:image" content="https://yoarreglo.app/og-image.png">
 <style>
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    max-width: 500px;
-    margin: 80px auto;
-    padding: 0 24px;
-    color: #1F2A2E;
-    text-align: center;
-    background: #F8F8F6;
-  }
-  h1 { font-size: 24px; }
-  a {
-    display: block;
-    margin: 16px 0;
-    padding: 16px;
-    background: #FFFFFF;
-    border-radius: 12px;
-    color: #3D8B7D;
-    text-decoration: none;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(31,42,46,0.05);
-  }
+@font-face{font-family:Jakarta;font-weight:400;src:url(/fonts/PlusJakartaSans_400Regular.ttf);font-display:swap}
+@font-face{font-family:Jakarta;font-weight:600;src:url(/fonts/PlusJakartaSans_600SemiBold.ttf);font-display:swap}
+@font-face{font-family:Jakarta;font-weight:700;src:url(/fonts/PlusJakartaSans_700Bold.ttf);font-display:swap}
+@font-face{font-family:Jakarta;font-weight:800;src:url(/fonts/PlusJakartaSans_800ExtraBold.ttf);font-display:swap}
+:root{--teal:#0F6E68;--deep:#0B4F4B;--cream:#FBF5EA;--gold:#F2A33A;--ink:#17302E;--soft:#506663;--line:#E4DAC6;--err:#B3392B;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 Jakarta,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 clamp(20px,5vw,84px)}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4vw,2.25rem);margin-bottom:28px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.preview{background:var(--gold);color:var(--ink);font-size:14px;font-weight:600;text-align:center;padding:7px 16px}
+.hero{background:var(--deep);color:#fff;padding:22px 0 64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:44px}
+.top img{width:176px;height:auto;display:block}
+.top a{color:#fff;font-weight:600;font-size:15px;padding:10px 0}
+.grid{display:grid;gap:40px}
+h1{font-size:clamp(2.2rem,7vw,3.5rem)}
+.lead{font-size:1.12rem;color:#D5E6E3;margin:20px 0 26px;max-width:34em}
+.points li{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-weight:600}
+.points svg{flex:none;width:22px;height:22px;margin-top:3px}
+.card{background:#fff;color:var(--ink);border-radius:22px;padding:26px 22px;scroll-margin-top:16px}
+.card h2{font-size:1.45rem;margin-bottom:6px}
+.card form>p,.done p{color:var(--soft);font-size:15.5px;margin-bottom:20px}
+.f{margin:0 0 18px;border:0;padding:0;min-width:0}
+label.t,legend{display:block;font-weight:700;font-size:15px;margin-bottom:7px;padding:0}
+input[type=text],input[type=tel],input[type=email],select{width:100%;min-height:50px;padding:10px 14px;font:inherit;color:inherit;background:#fff;border:1.5px solid #B9C5C1;border-radius:12px}
+input:focus,select:focus{border-color:var(--teal);outline:3px solid #0F6E6833}
+.tel{display:flex;align-items:center;gap:10px}.tel span{font-weight:600}.tel input{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:block;padding:10px 15px;border:1.5px solid #B9C5C1;border-radius:99px;font-weight:600;font-size:15px}
+.chips input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ok{display:flex;gap:11px;font-size:14.5px;line-height:1.5;align-items:flex-start}
+.ok input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--teal)}
+.e{color:var(--err);font-size:14.5px;font-weight:600;margin-top:6px}.e:empty{display:none}
+.bad input[type=text],.bad input[type=tel],.bad input[type=email],.bad select{border-color:var(--err)}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#2A1A00;font:800 17px Jakarta,system-ui,sans-serif;cursor:pointer;text-align:center;text-decoration:none;padding:14px 26px}
+.btn:hover{background:#F6B45C}
+.done{text-align:center;padding:26px 0;outline:0}.mascot{display:none}.done img{width:92px;margin-bottom:14px}
+section{padding:64px 0}
+.alt{background:#fff}
+.gains{display:grid;gap:26px}
+.gains h3,.steps h3{font-size:1.12rem;font-weight:700;margin-bottom:4px}
+.gains p,.steps p{color:var(--soft)}
+.gains li{border-top:3px solid var(--gold);padding-top:16px}
+.steps{display:grid;gap:26px;counter-reset:s}
+.steps li{counter-increment:s;padding-left:58px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+.docs ul{display:grid;gap:12px;margin-bottom:22px}
+.docs li{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:15px 18px;font-weight:600}
+.docs li small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+.docs h2+p,.docs h2{margin-bottom:14px}.docs .intro{color:var(--soft);margin-bottom:20px;max-width:32em}
+.warn{background:#FCE9CB;border-radius:18px;padding:22px}
+.warn strong{display:block;margin-bottom:4px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:18px 34px 18px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:12px;font-size:1.6rem;font-weight:400;color:var(--teal)}
+details[open] summary:after{content:"–"}
+details p{color:var(--soft);padding:0 34px 20px 0;max-width:42em}
+.end{background:var(--teal);color:#fff;text-align:center}.end h2{margin-bottom:22px}.end .btn{display:inline-block;width:auto}
+footer{background:var(--deep);color:#D5E6E3;font-size:15px;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+footer img{width:140px;margin-right:auto}footer a{color:#fff;padding:6px 0}
+
+.near .wrap,.get .wrap{display:grid;gap:36px;align-items:center}
+.near p,.get p{color:var(--soft);max-width:34em}.near h2,.get h2{margin-bottom:16px}.near p+p{margin-top:12px}
+.near svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.get{background:var(--cream);overflow:hidden}.stores{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.store{display:flex;align-items:center;gap:13px;min-width:212px;background:#17201F;color:#fff;border-radius:14px;padding:11px 20px 11px 16px;text-decoration:none;line-height:1.25}
+.store svg{width:30px;height:30px;flex:none}.store small{display:block;font-size:13px;color:#C9D3D1}.store b{font-size:1.18rem;font-weight:700}
+.phone{width:216px;height:400px;margin:0 auto -150px;border:9px solid #17201F;border-bottom:0;border-radius:36px 36px 0 0;background:#fff;display:grid;place-content:center;justify-items:center;gap:16px;padding-bottom:110px}
+.phone img{width:112px}
+@media(min-width:620px){.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(min-width:960px){
+.hero{padding:16px 0 28px;min-height:min(100svh,940px);display:flex;flex-direction:column}
+.hero>.wrap{width:100%;max-width:1840px;flex:1;display:flex;flex-direction:column}
+.top{margin-bottom:12px}.grid{flex:1;grid-template-columns:1fr minmax(500px,1fr);gap:clamp(36px,5vw,96px);align-items:center}
+h1{font-size:clamp(2.3rem,min(3.9vw,7.6vh),4.4rem)}.lead{margin:16px 0 20px;font-size:clamp(1.05rem,1.3vw,1.3rem)}
+.pitch{display:flex;align-items:center;gap:clamp(20px,4vw,70px)}.points li:last-child{margin:0}
+.mascot{display:block;height:clamp(130px,27vh,270px);width:auto}
+.card{padding:22px 28px}.card h2{margin-bottom:2px}.card form>p{margin-bottom:12px}
+.f{margin-bottom:12px}label.t,legend{margin-bottom:4px;font-size:14.5px}
+input[type=text],input[type=tel],input[type=email],select{min-height:44px;padding:7px 13px;font-size:16px}
+.chips{gap:7px}.chips span{padding:7px 12px;font-size:14px}.ok{font-size:13.5px;line-height:1.4}.btn{min-height:48px;padding:11px 26px}
+.gains{grid-template-columns:repeat(3,1fr);gap:40px}.steps{grid-template-columns:repeat(4,1fr);gap:36px}.steps li{padding:56px 0 0}
+.near .wrap{grid-template-columns:1fr 1fr;gap:72px}.get .wrap{grid-template-columns:1.2fr .8fr;gap:72px}
+.docs .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
+section{padding:84px 0}.get{padding-bottom:84px}}
+@media(min-width:960px) and (max-width:1240px){.grid{grid-template-columns:1fr 540px;gap:32px}.hero>.wrap{padding:0 28px}.card{padding:20px 22px}.chips{gap:5px}.chips span{padding:7px 9px;font-size:13.5px}.pitch{gap:14px}.points{font-size:15px}.points li{gap:8px}.mascot{height:120px}h1{font-size:2.3rem}}
+@media(min-width:1500px) and (min-height:850px){.card{padding:36px 40px}.card h2{font-size:1.8rem}.f{margin-bottom:18px}.card input[type=text],.card input[type=tel],.card input[type=email],.card select{min-height:52px}.chips span{padding:10px 17px;font-size:15.5px}.points{font-size:1.2rem}.mascot{height:290px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* customer home page */
+.btn[disabled]{opacity:.65;cursor:wait}.trap{position:absolute;left:-9999px}#fail:not(:empty){margin:0 0 12px}
+.hero{background:var(--cream);color:var(--ink);padding:18px 0 48px}
+.top{margin-bottom:34px}.top nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.top a{color:var(--ink);text-decoration:none}.top a:hover{text-decoration:underline}
+.top a.pro{border:2px solid var(--teal);color:var(--teal);border-radius:12px;padding:8px 16px;white-space:nowrap}.top a.pro:hover{background:var(--teal);color:#fff;text-decoration:none}
+.top a.sec{display:none}
+.lead{color:var(--soft)}h1{color:var(--deep)}
+.hero .stores{margin-top:0}.tell{margin-top:18px;font-weight:600}
+.stage{--h:min(560px,calc(100svh - 120px));display:grid;place-items:center;background:var(--teal);border-radius:34px;padding:34px 20px}
+.app{height:var(--h);width:calc(var(--h)*.5);font-size:calc(var(--h)/42);background:#fff;border:.55em solid #17201F;border-radius:2.900em;padding:1.700em 1.100em 1em;display:flex;flex-direction:column;gap:.95em;line-height:1.3;color:var(--ink);overflow:hidden}
+.app>img{width:9.500em}.app .q{background:var(--cream);border:1px solid var(--line);border-radius:.9em;padding:.75em .9em;color:var(--soft);font-size:.92em}
+.app b{font-size:1.15em;font-weight:800}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.7em;flex:1}
+.tile{border:1px solid var(--line);border-radius:1.100em;padding:.8em;display:flex;flex-direction:column;justify-content:space-between;font-weight:700}
+.tile svg{width:3em;height:3em}.tile:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:.8em}
+.svc{display:grid;gap:14px}.svc li{background:var(--cream);border-radius:20px;padding:22px}.svc>li>svg{width:38px;height:38px;margin-bottom:10px;display:block}
+.svc h3{font-size:1.18rem;font-weight:700;margin-bottom:8px}.svc ul li{padding:0;background:none;color:var(--soft);font-size:15.5px;margin-bottom:5px;line-height:1.45}
+.how{display:grid;grid-auto-flow:column;grid-auto-columns:min(76%,290px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*clamp(20px,5vw,84px));padding:4px clamp(20px,5vw,84px) 14px;scroll-padding:0 clamp(20px,5vw,84px);counter-reset:h}
+.how>li{counter-increment:h;scroll-snap-align:start}.swipe{color:var(--soft);margin:-14px 0 16px;font-size:15.5px}
+.how h3{font-size:1.15rem;font-weight:700;margin-bottom:4px;line-height:1.35}.how h3:before{content:counter(h) ". ";color:var(--teal)}.how>li>p{color:var(--soft)}
+.stand{background:#E3EEEA;border-radius:26px;padding:22px 0;display:grid;place-items:center;margin-bottom:18px}
+.mini{height:350px;width:min(206px,94%);gap:.8em;font-size:11.400px;padding:1.500em 1em 1em;border-width:6px;border-radius:30px}.mini b{font-size:1.200em}.mini p{margin:0}
+.mini .q.on{border:.15em solid var(--teal);background:#fff;color:var(--ink);font-weight:600;font-size:1.150em}
+.res{display:flex;gap:.8em;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.85em;color:var(--soft)}.res svg{width:2em;height:2em;flex:none}.res strong,.rep strong{display:block;color:var(--ink);font-size:1.080em}
+.tc{display:flex;align-items:center;gap:.8em;border:1px solid var(--line);border-radius:1.100em;padding:.9em .7em}.tc>div{flex:1;min-width:0}.av{width:2.500em;height:2.500em;border-radius:50%;background:#CFE2DD;flex:none}
+.bar{display:block;height:.75em;border-radius:1em;background:#CBD8D3}.bar.thin{width:45%;height:.55em;background:#E3EAE7}.st{color:var(--gold);font-size:1.050em;white-space:nowrap}
+.km{display:flex;align-items:center;gap:.2em;font-weight:700;color:var(--teal);white-space:nowrap}.km svg{width:1.300em;height:1.300em}
+.kv{border-bottom:1px solid var(--line);padding-bottom:.7em}.kv span,.codebox span{display:block;color:var(--soft)}.kv strong{font-size:1.100em}
+.note{color:var(--soft);line-height:1.4}.go{margin-top:auto;background:var(--teal);color:#fff;font-weight:700;font-size:1.200em;border-radius:.9em;text-align:center;padding:.8em}.go.line{background:none;color:var(--teal);border:.13em solid var(--teal)}
+.tag{align-self:flex-start;background:#DDF0E6;color:#17603F;font-weight:700;border-radius:2em;padding:.3em .9em}
+.codebox{background:var(--cream);border:1px solid var(--line);border-radius:1.200em;padding:1.200em .8em;text-align:center}.code{display:flex;justify-content:center;gap:.55em;margin-top:.7em}
+.code i{font-style:normal;width:2em;height:2.500em;font-size:1.650em;border-radius:.4em;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--deep)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.7em}.shots svg{width:100%;height:auto;display:block}.rep{color:var(--soft);line-height:1.45}
+.why{background:var(--deep);color:#fff}.why ul{display:grid;gap:30px}.why li{border-top:3px solid var(--gold);padding-top:16px}.why h3{font-size:1.15rem;font-weight:700;margin-bottom:5px}.why p{color:#D5E6E3}
+.notify{background:var(--cream)}.notify .wrap{display:grid;gap:30px;align-items:center}.notify .card{border:1px solid var(--line)}.notify h2{margin-bottom:14px}.notify .txt p{color:var(--soft);max-width:32em}
+.pros{background:var(--teal);color:#fff}.pros .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.pros h2{margin:0 0 6px;font-size:clamp(1.400rem,3vw,1.900rem)}.pros .btn{width:auto}
+@media(min-width:620px){.svc{grid-template-columns:1fr 1fr}.why ul{grid-template-columns:1fr 1fr}.top a.sec{display:inline}}
+@media(min-width:960px){
+.hero{padding:16px 0 24px;min-height:min(100svh,860px)}.hero .grid{grid-template-columns:1.050fr .95fr;gap:clamp(30px,4vw,80px)}
+h1{font-size:clamp(2.500rem,min(4.500vw,9vh),4.700rem)}.top{margin-bottom:10px}
+.stage{--h:min(610px,calc(100svh - 153px));padding:24px;height:100%}
+.svc{grid-template-columns:repeat(5,1fr)}.svc li{padding:20px 18px}.why ul{grid-template-columns:repeat(3,1fr);gap:40px}
+.notify .wrap{grid-template-columns:1fr 1fr;gap:72px}}
+@media(min-width:1180px){.how{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;overflow:visible;margin:0;padding:0}.swipe{display:none}}
+@media(min-width:960px) and (max-width:1240px){.svc{grid-template-columns:repeat(3,1fr)}.hero .grid{grid-template-columns:1.100fr .9fr}}
 </style>
 </head>
 <body>
-  <h1><img src="/logo-horizontal.svg" alt="YoArreglo" width="230"></h1>
-  <a href="/tecnicos">¿Es técnico? Trabaje con YoArreglo</a>
-  <a href="/privacy-policy.html">Política de Privacidad</a>
-  <a href="/terms-of-service.html">Términos y Condiciones de Uso</a>
-  <a href="/quejas-y-reembolsos.html">Política de Quejas y Reembolsos</a>
-  <a href="/eliminar-cuenta.html">Eliminar tu cuenta</a>
-</body>
-</html>
+<header class="hero"><div class="wrap">
+  <div class="top"><img src="/logo-horizontal.svg" alt="YoArreglo"><nav><a class="sec" href="#como">Cómo funciona</a><a class="sec" href="#preguntas">Preguntas</a><a class="pro" href="/tecnicos">Soy técnico</a></nav></div>
+  <div class="grid">
+    <div>
+      <h1>Arregla tu casa con un técnico cerca de ti</h1>
+      <p class="lead">Encuentra plomeros, electricistas, albañiles, herreros y jardineros. Compara precios y reseñas, y reserva desde tu teléfono.</p>
+      <div class="stores"></div>
+      <p class="tell" id="tell"><a href="#avisame">Avísame cuando esté disponible</a></p>
+    </div>
+    <div class="stage"><div class="app" aria-hidden="true"><img src="/logo-horizontal.svg" alt=""><div class="q">Busca un servicio</div><b>Nuestros servicios</b>
+      <div class="tiles"><div class="tile"><svg viewBox="0 0 24 24" fill="#4A90C2" aria-hidden="true"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg>Plomería</div><div class="tile"><svg viewBox="0 0 24 24" fill="#C98A12" aria-hidden="true"><path d="M13.500 2.500 5 13.500h6l-1 8 8.500-11h-6z"/></svg>Electricidad</div><div class="tile"><svg viewBox="0 0 24 24" fill="#8B7CC8" aria-hidden="true"><path d="M3 5h8v4H3zM13 5h8v4h-8zM3 15h8v4H3zM13 15h8v4h-8zM3 10h4v4H3zM8.500 10h7v4h-7zM17 10h4v4h-4z"/></svg>Construcción</div><div class="tile"><svg viewBox="0 0 24 24" fill="#C96A5E" aria-hidden="true"><path d="M12.500 2.500c.6 3.700 5.500 5.700 5.500 11a6 6 0 0 1-12 0c0-2.600 1.300-4.300 2.600-5.600.2 1.700.9 2.600 1.900 3 .2-3.300.1-5.700 2-8.400z"/></svg>Herrería</div><div class="tile"><svg viewBox="0 0 24 24" fill="#5EA663" aria-hidden="true"><path d="M20 4C10 3.500 4.500 8 4.500 14c0 1.300.3 2.400.8 3.300C7.500 13 11 10.500 15 9c-3.500 2.500-6.500 6-8.500 11.500l1.900.7c.4-1.200.9-2.300 1.400-3.300C16.500 19 20.500 13.500 20 4z"/></svg>Jardinería</div></div></div></div>
+  </div>
+</div></header>
+<main>
+<section class="alt"><div class="wrap"><h2>¿Qué necesitas arreglar?</h2>
+  <ul class="svc"><li><svg viewBox="0 0 24 24" fill="#4A90C2" aria-hidden="true"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg><h3>Plomería</h3><ul><li>Reparar un grifo que gotea</li><li>Reemplazar la regadera</li><li>Reparar una tubería reventada</li></ul></li>
+  <li><svg viewBox="0 0 24 24" fill="#C98A12" aria-hidden="true"><path d="M13.500 2.500 5 13.500h6l-1 8 8.500-11h-6z"/></svg><h3>Electricidad</h3><ul><li>Instalar una lámpara</li><li>Diagnosticar una falla eléctrica</li><li>Cableado e instalaciones</li></ul></li>
+  <li><svg viewBox="0 0 24 24" fill="#8B7CC8" aria-hidden="true"><path d="M3 5h8v4H3zM13 5h8v4h-8zM3 15h8v4H3zM13 15h8v4h-8zM3 10h4v4H3zM8.500 10h7v4h-7zM17 10h4v4h-4z"/></svg><h3>Construcción</h3><ul><li>Reparar un hueco en la pared</li><li>Construir una banqueta</li><li>Remodelaciones, con cotización</li></ul></li>
+  <li><svg viewBox="0 0 24 24" fill="#C96A5E" aria-hidden="true"><path d="M12.500 2.500c.6 3.700 5.500 5.700 5.500 11a6 6 0 0 1-12 0c0-2.600 1.300-4.300 2.600-5.600.2 1.700.9 2.600 1.900 3 .2-3.300.1-5.700 2-8.400z"/></svg><h3>Herrería</h3><ul><li>Reparar la cerradura del portón</li><li>Trabajos de soldadura</li><li>Fabricación en metal, con cotización</li></ul></li>
+  <li><svg viewBox="0 0 24 24" fill="#5EA663" aria-hidden="true"><path d="M20 4C10 3.500 4.500 8 4.500 14c0 1.300.3 2.400.8 3.300C7.500 13 11 10.500 15 9c-3.500 2.500-6.500 6-8.500 11.500l1.900.7c.4-1.200.9-2.300 1.400-3.300C16.500 19 20.500 13.500 20 4z"/></svg><h3>Jardinería</h3><ul><li>Poda</li><li>Mantenimiento de jardines</li><li>Paisajismo</li></ul></li></ul></div></section>
+
+<section id="como"><div class="wrap"><h2>Cómo funciona</h2>
+  <p class="swipe">Desliza para ver los 5 pasos</p>
+  <ol class="how" tabindex="0" aria-label="Los 5 pasos">
+    <li><div class="stand"><div class="app mini" aria-hidden="true"><img src="/logo-horizontal.svg" alt=""><div class="q on">grifo</div><div class="res"><svg viewBox="0 0 24 24" fill="#4A90C2" aria-hidden="true"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg><div><strong>Reparar un grifo que gotea</strong>Plomería</div></div><div class="res"><svg viewBox="0 0 24 24" fill="#4A90C2" aria-hidden="true"><path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/></svg><div><strong>Instalar un grifo nuevo</strong>Plomería</div></div></div></div><h3>Busca el servicio</h3><p>Escribe lo que necesitas o elige una categoría.</p></li>
+    <li><div class="stand"><div class="app mini" aria-hidden="true"><b>Técnicos cerca de ti</b><div class="tc"><i class="av"></i><div><i class="bar" style="width:80%"></i><span class="st">★★★★★</span><i class="bar thin"></i></div><span class="km"><svg viewBox="0 0 24 24" fill="#0F6E68" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>2 km</span></div><div class="tc"><i class="av"></i><div><i class="bar" style="width:58%"></i><span class="st">★★★★★</span><i class="bar thin"></i></div><span class="km"><svg viewBox="0 0 24 24" fill="#0F6E68" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>4 km</span></div><div class="tc"><i class="av"></i><div><i class="bar" style="width:70%"></i><span class="st">★★★★☆</span><i class="bar thin"></i></div><span class="km"><svg viewBox="0 0 24 24" fill="#0F6E68" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z"/></svg>7 km</span></div></div></div><h3>Elige a tu técnico</h3><p>Compara precios, calificaciones, reseñas y distancia.</p></li>
+    <li><div class="stand"><div class="app mini" aria-hidden="true"><b>Confirma tu reserva</b><div class="kv"><span>Servicio</span><strong>Reparar un grifo que gotea</strong></div><div class="kv"><span>Dirección</span><strong>Tu casa</strong></div><div class="kv"><span>Fecha</span><strong>Mañana</strong></div><p class="note">No se te cobra hasta que el trabajo esté completado.</p><div class="go">Reservar</div></div></div><h3>Reserva</h3><p>Di dónde es el trabajo y registra tu tarjeta. El técnico confirma la reserva.</p></li>
+    <li><div class="stand"><div class="app mini" aria-hidden="true"><b>Tu reserva</b><span class="tag">Confirmada</span><div class="codebox"><span>Código de inicio</span><div class="code"><i>4</i><i>8</i><i>2</i><i>1</i></div></div><p class="note">Entrégalo solo cuando el técnico haya llegado.</p><div class="go line">Abrir chat</div></div></div><h3>Entrega tu código de inicio</h3><p>Cuando el técnico llegue, entrégale el código de inicio para que pueda comenzar el trabajo.</p></li>
+    <li><div class="stand"><div class="app mini" aria-hidden="true"><b>Trabajo completado</b><span class="tag">Completada</span><div class="shots"><svg viewBox="0 0 90 80" aria-hidden="true"><rect width="90" height="80" rx="9" fill="#E9DFCB"/><path d="M14 34h34c13 0 20 7 20 19v3H56v-3c0-5-3-7-8-7H14z" fill="#7F9490"/><rect x="28" y="20" width="9" height="15" fill="#7F9490"/><rect x="19" y="14" width="27" height="8" rx="4" fill="#5C716D"/><path d="M62 60s5 5.500 5 9a5 5 0 0 1-10 0c0-3.500 5-9 5-9z" fill="#4A90C2"/></svg><svg viewBox="0 0 90 80" aria-hidden="true"><rect width="90" height="80" rx="9" fill="#D5E8E3"/><path d="M14 34h34c13 0 20 7 20 19v3H56v-3c0-5-3-7-8-7H14z" fill="#7F9490"/><rect x="28" y="20" width="9" height="15" fill="#7F9490"/><rect x="19" y="14" width="27" height="8" rx="4" fill="#5C716D"/><path d="M22 62l6 6 12-13" fill="none" stroke="#0F6E68" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="rep"><strong>Reporte del técnico</strong>Se cambió el empaque. El grifo ya no gotea.</p><div class="go line">Dejar una reseña</div></div></div><h3>Recibe el reporte</h3><p>Al terminar, recibes un reporte con la descripción y fotos del trabajo. En ese momento se cobra a tu tarjeta.</p></li>
+  </ol></div></section>
+
+<section class="why"><div class="wrap"><h2>Más tranquilidad al contratar</h2><ul>
+  <li><h3>Técnicos revisados</h3><p>Antes de aprobar a cada técnico revisamos su identificación y sus constancias de antecedentes policiacos y penales.</p></li>
+  <li><h3>Sabes cuánto pagarás</h3><p>El precio que ves al reservar es el precio final. Si lo que necesitas es a la medida, recibes una cotización antes de decidir.</p></li>
+  <li><h3>No pagas por adelantado</h3><p>El cobro a tu tarjeta se hace cuando el trabajo está completado.</p></li>
+  <li><h3>Tu número es privado</h3><p>Coordinas todo por el chat de la app, sin compartir tu teléfono ni tu correo.</p></li>
+  <li><h3>Evidencia del trabajo</h3><p>La descripción y las fotos del trabajo terminado quedan guardadas en tu reserva.</p></li>
+  <li><h3>Si algo sale mal, lo revisamos</h3><p>Tienes 7 días para reportarlo en la app. Te respondemos en un plazo de 5 días hábiles.</p></li>
+</ul></div></section>
+
+<section class="notify" id="avisame"><div class="wrap">
+  <div class="txt"><h2 id="nTitle">Entérate cuando esté disponible</h2><p id="nText">Déjanos tu correo y tu municipio. Te escribiremos cuando puedas descargar la app.</p><div class="stores"></div></div>
+  <div class="card" id="nCard"><form novalidate>
+    <div class="f"><label class="t" for="correo">Correo electrónico</label><input id="correo" type="email" autocomplete="email" placeholder="nombre@correo.com" aria-describedby="e-correo"><div class="e" id="e-correo"></div></div>
+    <div class="f"><label class="t" for="muni">Tu municipio</label><input id="muni" type="text" maxlength="100" list="munis" autocomplete="off" placeholder="Ej.: Mixco" aria-describedby="e-muni"><datalist id="munis"><option value="Cahabón, Alta Verapaz"><option value="Chahal, Alta Verapaz"><option value="Chisec, Alta Verapaz"><option value="Cobán, Alta Verapaz"><option value="Fray Bartolome de las Casas, Alta Verapaz"><option value="Lanquín, Alta Verapaz"><option value="Panzós, Alta Verapaz"><option value="Raxruhá, Alta Verapaz"><option value="San Cristóbal Verapaz, Alta Verapaz"><option value="San Juan Chamelco, Alta Verapaz"><option value="San Pedro Carchá, Alta Verapaz"><option value="Santa Catarina La Tinta, Alta Verapaz"><option value="Santa Cruz Verapaz, Alta Verapaz"><option value="Senahú, Alta Verapaz"><option value="Tactic, Alta Verapaz"><option value="Tamahú, Alta Verapaz"><option value="Tucurú, Alta Verapaz"><option value="Cubulco, Baja Verapaz"><option value="El Chol, Baja Verapaz"><option value="Granados, Baja Verapaz"><option value="Purulhá, Baja Verapaz"><option value="Rabinal, Baja Verapaz"><option value="Salamá, Baja Verapaz"><option value="San Jerónimo, Baja Verapaz"><option value="San Miguel Chicaj, Baja Verapaz"><option value="Acatenango, Chimaltenango"><option value="Chimaltenango, Chimaltenango"><option value="Comalapa, Chimaltenango"><option value="El Tejar, Chimaltenango"><option value="Parramos, Chimaltenango"><option value="Patzicía, Chimaltenango"><option value="Patzún, Chimaltenango"><option value="Pochuta, Chimaltenango"><option value="San Andrés Itzapa, Chimaltenango"><option value="San José Poaquil, Chimaltenango"><option value="San Martín Jilotepeque, Chimaltenango"><option value="Santa Apolonia, Chimaltenango"><option value="Santa Cruz Balanyá, Chimaltenango"><option value="Tecpán Guatemala, Chimaltenango"><option value="Yepocapa, Chimaltenango"><option value="Zaragoza, Chimaltenango"><option value="Camotán, Chiquimula"><option value="Chiquimula, Chiquimula"><option value="Concepción Las Minas, Chiquimula"><option value="Esquipulas, Chiquimula"><option value="Ipala, Chiquimula"><option value="Jocotán, Chiquimula"><option value="Olopa, Chiquimula"><option value="Quezaltepeque, Chiquimula"><option value="San Jacinto, Chiquimula"><option value="San José La Arada, Chiquimula"><option value="San Juan la Ermita, Chiquimula"><option value="El Jícaro, El Progreso"><option value="Guastatoya, El Progreso"><option value="Morazán, El Progreso"><option value="San Agustín Acasaguastlán, El Progreso"><option value="San Antonio La Paz, El Progreso"><option value="San Cristóbal Acasaguastlán, El Progreso"><option value="Sanarate, El Progreso"><option value="Sansare, El Progreso"><option value="Escuintla, Escuintla"><option value="Guanagazapa, Escuintla"><option value="Iztapa, Escuintla"><option value="La Democracia, Escuintla"><option value="La Gomera, Escuintla"><option value="Masagua, Escuintla"><option value="Nueva Concepción, Escuintla"><option value="Palín, Escuintla"><option value="San José, Escuintla"><option value="San Vicente Pacaya, Escuintla"><option value="Santa Lucía Cotzumalguapa, Escuintla"><option value="Sipacate, Escuintla"><option value="Siquinalá, Escuintla"><option value="Tiquisate, Escuintla"><option value="Amatitlán, Guatemala"><option value="Chinautla, Guatemala"><option value="Chuarrancho, Guatemala"><option value="Fraijanes, Guatemala"><option value="Guatemala, Guatemala"><option value="Mixco, Guatemala"><option value="Palencia, Guatemala"><option value="Petapa, Guatemala"><option value="San José del Golfo, Guatemala"><option value="San José Pinula, Guatemala"><option value="San Juan Sacatepéquez, Guatemala"><option value="San Pedro Ayampuc, Guatemala"><option value="San Pedro Sacatepéquez, Guatemala"><option value="San Raymundo, Guatemala"><option value="Santa Catarina Pinula, Guatemala"><option value="Villa Canales, Guatemala"><option value="Villa Nueva, Guatemala"><option value="Aguacatán, Huehuetenango"><option value="Barillas, Huehuetenango"><option value="Chiantla, Huehuetenango"><option value="Colotenango, Huehuetenango"><option value="Concepción Huista, Huehuetenango"><option value="Cuilco, Huehuetenango"><option value="Huehuetenango, Huehuetenango"><option value="Jacaltenango, Huehuetenango"><option value="La Democracia, Huehuetenango"><option value="La Libertad, Huehuetenango"><option value="Malacatancito, Huehuetenango"><option value="Nentón, Huehuetenango"><option value="Petatán, Huehuetenango"><option value="San Antonio Huista, Huehuetenango"><option value="San Gaspar Ixchil, Huehuetenango"><option value="San Ildefonso Ixtahuacán, Huehuetenango"><option value="San Juan Atitán, Huehuetenango"><option value="San Juan Ixcoy, Huehuetenango"><option value="San Mateo Ixtatán, Huehuetenango"><option value="San Miguel Acatán, Huehuetenango"><option value="San Pedro Necta, Huehuetenango"><option value="San Pedro Soloma, Huehuetenango"><option value="San Rafael La Independencia, Huehuetenango"><option value="San Rafael Petzal, Huehuetenango"><option value="San Sebastián Coatán, Huehuetenango"><option value="San Sebastián Huehuetenango, Huehuetenango"><option value="Santa Ana Huista, Huehuetenango"><option value="Santa Bárbara, Huehuetenango"><option value="Santa Eulalia, Huehuetenango"><option value="Santiago Chimaltenango, Huehuetenango"><option value="Tectitán, Huehuetenango"><option value="Todos Santos Cuchumatán, Huehuetenango"><option value="Unión Cantinil, Huehuetenango"><option value="El Estor, Izabal"><option value="Lívingston, Izabal"><option value="Los Amates, Izabal"><option value="Morales, Izabal"><option value="Puerto Barrios, Izabal"><option value="Jalapa, Jalapa"><option value="Mataquescuintla, Jalapa"><option value="Monjas, Jalapa"><option value="San Carlos Alzatate, Jalapa"><option value="San Luis Jilotepeque, Jalapa"><option value="San Manuel Chaparrón, Jalapa"><option value="San Pedro Pinula, Jalapa"><option value="Agua Blanca, Jutiapa"><option value="Asunción Mita, Jutiapa"><option value="Atescatempa, Jutiapa"><option value="Comapa, Jutiapa"><option value="Conguaco, Jutiapa"><option value="El Adelanto, Jutiapa"><option value="El Progreso, Jutiapa"><option value="Jalpatagua, Jutiapa"><option value="Jerez, Jutiapa"><option value="Jutiapa, Jutiapa"><option value="Moyuta, Jutiapa"><option value="Pasaco, Jutiapa"><option value="Quesada, Jutiapa"><option value="San José Acatempa, Jutiapa"><option value="Santa Catarina Mita, Jutiapa"><option value="Yupiltepeque, Jutiapa"><option value="Zapotitlán, Jutiapa"><option value="Dolores, Peten"><option value="El Chal, Peten"><option value="Flores, Peten"><option value="La Libertad, Peten"><option value="Las Cruces, Peten"><option value="Melchor de Mencos, Peten"><option value="Poptún, Peten"><option value="San Andrés, Peten"><option value="San Benito, Peten"><option value="San Francisco, Peten"><option value="San José, Peten"><option value="San Luis, Peten"><option value="Santa Ana, Peten"><option value="Sayaxché, Peten"><option value="Almolonga, Quetzaltenango"><option value="Cabricán, Quetzaltenango"><option value="Cajolá, Quetzaltenango"><option value="Cantel, Quetzaltenango"><option value="Coatepeque, Quetzaltenango"><option value="Colomba, Quetzaltenango"><option value="Concepción Chiquirichapa, Quetzaltenango"><option value="El Palmar, Quetzaltenango"><option value="Flores Costa Cuca, Quetzaltenango"><option value="Génova, Quetzaltenango"><option value="Huitán, Quetzaltenango"><option value="La Esperanza, Quetzaltenango"><option value="Olintepeque, Quetzaltenango"><option value="Palestina de los Altos, Quetzaltenango"><option value="Quetzaltenango, Quetzaltenango"><option value="Salcajá, Quetzaltenango"><option value="San Carlos Sija, Quetzaltenango"><option value="San Francisco La Unión, Quetzaltenango"><option value="San Juan Ostuncalco, Quetzaltenango"><option value="San Martín Sacatepéquez, Quetzaltenango"><option value="San Mateo, Quetzaltenango"><option value="San Miguel Sigüilá, Quetzaltenango"><option value="Sibilia, Quetzaltenango"><option value="Zunil, Quetzaltenango"><option value="Canillá, Quiche"><option value="Chajul, Quiche"><option value="Chicaman, Quiche"><option value="Chiché, Quiche"><option value="Chichicastenango, Quiche"><option value="Chinique, Quiche"><option value="Cunén, Quiche"><option value="Ixcan, Quiche"><option value="Joyabaj, Quiche"><option value="Nebaj, Quiche"><option value="Pachalum, Quiche"><option value="Patzité, Quiche"><option value="Sacapulas, Quiche"><option value="San Andrés Sajcabajá, Quiche"><option value="San Antonio Ilotenango, Quiche"><option value="San Bartolomé Jocotenango, Quiche"><option value="San Juan Cotzal, Quiche"><option value="San Pedro Jocopilas, Quiche"><option value="Santa Cruz del Quiché, Quiche"><option value="Uspantán, Quiche"><option value="Zacualpa, Quiche"><option value="Champerico, Retalhuleu"><option value="El Asintal, Retalhuleu"><option value="Nuevo San Carlos, Retalhuleu"><option value="Retalhuleu, Retalhuleu"><option value="San Andrés Villa Seca, Retalhuleu"><option value="San Felipe, Retalhuleu"><option value="San Martín Zapotitlán, Retalhuleu"><option value="San Sebastián, Retalhuleu"><option value="Santa Cruz Muluá, Retalhuleu"><option value="Alotenango, Sacatepequez"><option value="Antigua Guatemala, Sacatepequez"><option value="Ciudad Vieja, Sacatepequez"><option value="Jocotenango, Sacatepequez"><option value="Magdalena Milpas Altas, Sacatepequez"><option value="Pastores, Sacatepequez"><option value="San Antonio Aguas Calientes, Sacatepequez"><option value="San Bartolomé Milpas Altas, Sacatepequez"><option value="San Lucas Sacatepéquez, Sacatepequez"><option value="San Miguel Dueñas, Sacatepequez"><option value="Santa Catarina Barahona, Sacatepequez"><option value="Santa Lucía Milpas Altas, Sacatepequez"><option value="Santa María de Jesús, Sacatepequez"><option value="Santiago Sacatepéquez, Sacatepequez"><option value="Santo Domingo Xenacoj, Sacatepequez"><option value="Sumpango, Sacatepequez"><option value="Ayutla, San Marcos"><option value="Catarina, San Marcos"><option value="Comitancillo, San Marcos"><option value="Concepción Tutuapa, San Marcos"><option value="El Quetzal, San Marcos"><option value="El Rodeo, San Marcos"><option value="El Tumbador, San Marcos"><option value="Esquipulas Palo Gordo, San Marcos"><option value="Ixchiguán, San Marcos"><option value="La Blanca, San Marcos"><option value="La Reforma, San Marcos"><option value="Malacatán, San Marcos"><option value="Nuevo Progreso, San Marcos"><option value="Ocós, San Marcos"><option value="Pajapita, San Marcos"><option value="Río Blanco, San Marcos"><option value="San Antonio Sacatepéquez, San Marcos"><option value="San Cristóbal Cucho, San Marcos"><option value="San José Ojetenam, San Marcos"><option value="San Lorenzo, San Marcos"><option value="San Marcos, San Marcos"><option value="San Miguel Ixtahuacán, San Marcos"><option value="San Pablo, San Marcos"><option value="San Pedro Sacatepéquez, San Marcos"><option value="San Rafael Pie de la Cuesta, San Marcos"><option value="Sibinal, San Marcos"><option value="Sipacapa, San Marcos"><option value="Tacaná, San Marcos"><option value="Tajumulco, San Marcos"><option value="Tejutla, San Marcos"><option value="Barberena, Santa Rosa"><option value="Casillas, Santa Rosa"><option value="Chiquimulilla, Santa Rosa"><option value="Cuilapa, Santa Rosa"><option value="Guazacapán, Santa Rosa"><option value="Nueva Santa Rosa, Santa Rosa"><option value="Oratorio, Santa Rosa"><option value="Pueblo Nuevo Viñas, Santa Rosa"><option value="San Juan Tecuaco, Santa Rosa"><option value="San Rafael Las Flores, Santa Rosa"><option value="Santa Cruz Naranjo, Santa Rosa"><option value="Santa María Ixhuatán, Santa Rosa"><option value="Santa Rosa de Lima, Santa Rosa"><option value="Taxisco, Santa Rosa"><option value="Concepción, Solola"><option value="Nahualá, Solola"><option value="Panajachel, Solola"><option value="San Andrés Semetabaj, Solola"><option value="San Antonio Palopó, Solola"><option value="San José Chacayá, Solola"><option value="San Juan La Laguna, Solola"><option value="San Lucas Tolimán, Solola"><option value="San Marcos La Laguna, Solola"><option value="San Pablo La Laguna, Solola"><option value="San Pedro La Laguna, Solola"><option value="Santa Catarina Ixtahuacán, Solola"><option value="Santa Catarina Palopó, Solola"><option value="Santa Clara La Laguna, Solola"><option value="Santa Cruz La Laguna, Solola"><option value="Santa Lucía Utatlán, Solola"><option value="Santa María Visitación, Solola"><option value="Santiago Atitlán, Solola"><option value="Sololá, Solola"><option value="Chicacao, Suchitepeque"><option value="Cuyotenango, Suchitepeque"><option value="La Máquina, Suchitepeque"><option value="Mazatenango, Suchitepeque"><option value="Patulul, Suchitepeque"><option value="Pueblo Nuevo, Suchitepeque"><option value="Río Bravo, Suchitepeque"><option value="Samayac, Suchitepeque"><option value="San Antonio Suchitepéquez, Suchitepeque"><option value="San Bernardino, Suchitepeque"><option value="San Francisco Zapotitlán, Suchitepeque"><option value="San Gabriel, Suchitepeque"><option value="San José El Ídolo, Suchitepeque"><option value="San Juan Bautista, Suchitepeque"><option value="San Lorenzo, Suchitepeque"><option value="San Miguel Panán, Suchitepeque"><option value="San Pablo Jocopilas, Suchitepeque"><option value="Santa Bárbara, Suchitepeque"><option value="Santo Domingo Suchitepéquez, Suchitepeque"><option value="Santo Tomás La Unión, Suchitepeque"><option value="Zunilito, Suchitepeque"><option value="Momostenango, Totonicapan"><option value="San Andrés Xecul, Totonicapan"><option value="San Bartolo Aguas Calientes, Totonicapan"><option value="San Cristóbal Totonicapán, Totonicapan"><option value="San Francisco El Alto, Totonicapan"><option value="Santa Lucía La Reforma, Totonicapan"><option value="Santa María Chiquimula, Totonicapan"><option value="Totonicapán, Totonicapan"><option value="Cabañas, Zacapa"><option value="Estanzuela, Zacapa"><option value="Gualán, Zacapa"><option value="Huité, Zacapa"><option value="La Unión, Zacapa"><option value="Río Hondo, Zacapa"><option value="San Diego, Zacapa"><option value="San Jorge, Zacapa"><option value="Teculután, Zacapa"><option value="Usumatlán, Zacapa"><option value="Zacapa, Zacapa"></datalist><div class="e" id="e-muni"></div></div>
+    <div class="f"><label class="ok"><input type="checkbox" id="ok" aria-describedby="e-ok"><span>Soy mayor de 18 años y acepto que YoArreglo me escriba para avisarme, según la <a href="/privacy-policy" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label><div class="e" id="e-ok"></div></div>
+    <div class="trap" aria-hidden="true"><label>Sitio web<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <div class="e" id="fail" role="alert"></div>
+    <button class="btn" type="submit">Avísame</button></form>
+    <div class="done" hidden tabindex="-1"><img src="/mark-color.svg" alt=""><h2>¡Listo!</h2><p>Te escribiremos cuando la app esté disponible.</p></div></div>
+</div></section>
+
+<section class="alt" id="preguntas"><div class="wrap"><h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cuándo se me cobra?</summary><p>Al reservar solo guardamos tu tarjeta de forma segura, por medio de nuestro proveedor de pagos. El cobro se hace cuando el técnico marca el trabajo como completado.</p></details>
+  <details><summary>¿Puedo cancelar una reserva?</summary><p>Sí. Es gratis mientras el técnico no la haya aceptado, durante los 10 minutos después de que la acepte y, si tu reserva tiene fecha, hasta 24 horas antes del trabajo. Fuera de esos plazos hay un cargo de Q50. La app te muestra si hay cargo antes de cancelar. Si cancela el técnico, no pagas nada.</p></details>
+  <details><summary>¿Y si mi trabajo no tiene un precio fijo?</summary><p>En construcción y herrería puedes enviar una descripción y fotos para pedir una cotización. Tú decides si la aceptas.</p></details>
+  <details><summary>¿Qué hago si algo sale mal?</summary><p>Abre tu reserva y toca “Reportar un problema” dentro de los 7 días después de completado el trabajo. Revisamos cada caso y, según la evidencia, puede corresponder un reembolso parcial o total. Lee la <a href="/quejas-y-reembolsos">Política de Quejas y Reembolsos</a>.</p></details>
+  <details><summary>¿Los técnicos trabajan para YoArreglo?</summary><p>No. Son técnicos independientes. YoArreglo los conecta contigo, revisa sus documentos antes de aprobarlos y da seguimiento a los reportes.</p></details>
+  <details><summary>¿Está disponible en mi zona?</summary><p>Verás a los técnicos que están a un máximo de 10 km aproximados de tu municipio. La disponibilidad depende de los técnicos registrados cerca de ti.</p></details>
+  <details><summary>¿Qué teléfono necesito?</summary><p>Un teléfono Android. La versión para iPhone todavía no está disponible.</p></details>
+</div></section>
+
+<section class="pros"><div class="wrap"><div><h2>¿Eres técnico?</h2><p>Recibe trabajos cerca de ti y pon tus precios.</p></div><a class="btn" href="/tecnicos">Trabajar con YoArreglo</a></div></section>
+</main>
+<footer><div class="wrap"><img src="/logo-horizontal-reversed.svg" alt="YoArreglo"><a href="mailto:soporte@yoarreglo.app">soporte@yoarreglo.app</a><a href="/privacy-policy">Privacidad</a><a href="/terms-of-service">Términos</a><a href="/quejas-y-reembolsos">Quejas y reembolsos</a><a href="/eliminar-cuenta">Eliminar tu cuenta</a></div></footer>
+<script>
+// AT LAUNCH: put the real store links here. The "Próximamente" texts and the form change by themselves.
+const STORES={play:'',apple:''};
+const icons={play:'<path fill="#fff" d="M5 2.6v18.8c0 .8.9 1.3 1.6.9l15-9.4c.6-.4.6-1.4 0-1.8l-15-9.4C5.900 1.300 5 1.800 5 2.600z"/>',apple:'<path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/>'};
+const $=id=>document.getElementById(id),form=document.querySelector('form'),live=!!STORES.play;
+const buttons=[['play','Google Play'],['apple','App Store']].map(([k,n])=>{const u=STORES[k],t=u?'a':'div';return `<${t} class="store"${u?` href="${u}"`:''}><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg><span><small>${u?'Disponible en':'Próximamente en'}</small><b>${n}</b></span></${t}>`}).join('');
+const [heroStores,endStores]=document.querySelectorAll('.stores');heroStores.innerHTML=buttons;
+if(live){endStores.innerHTML=buttons;$('tell').hidden=true;$('nCard').hidden=true;$('nTitle').textContent='Descarga la app';$('nText').textContent='Crea tu cuenta y reserva tu primer servicio.'}else endStores.hidden=true;
+// The form is saved by the backend (POST /api/customer-leads, migration 028).
+const API='https://handyman-backend-production-dd05.up.railway.app/api/customer-leads';
+// "mixco" → "Mixco, Guatemala", so the admin list can count people per municipio.
+// Text that matches no municipio, or more than one, is sent as typed.
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const place=()=>{const typed=$('muni').value.trim(),q=plain(typed),all=[...$('munis').options].map(o=>o.value);
+ const exact=all.find(v=>plain(v)===q),same=all.filter(v=>plain(v.slice(0,v.lastIndexOf(',')))===q);return exact||(same.length===1?same[0]:typed)};
+const checks={
+ correo:()=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('correo').value.trim())&&'Escribe un correo válido.',
+ muni:()=>$('muni').value.trim().length<2&&'Escribe tu municipio.',
+ ok:()=>!$('ok').checked&&'Necesitamos tu autorización para escribirte.'};
+const show=k=>{const m=checks[k]()||'';$('e-'+k).textContent=m;$('e-'+k).closest('.f').classList.toggle('bad',!!m);return !m};
+form.addEventListener('submit',async e=>{e.preventDefault();const bad=Object.keys(checks).filter(k=>!show(k));if(bad.length){$(bad[0]).focus();return}
+ const btn=form.querySelector('.btn'),fail=$('fail');btn.disabled=true;btn.textContent='Enviando…';fail.textContent='';
+ let msg='No pudimos guardar tu correo. Revisa tu conexión e intenta de nuevo.';
+ try{
+  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(20000),body:JSON.stringify({
+   email:$('correo').value.trim(),municipio:place(),consent:$('ok').checked,website:$('website').value})});
+  if(res.ok){form.hidden=true;const d=document.querySelector('.done');d.hidden=false;d.focus();return}
+  if(res.status===400||res.status===429)msg=(await res.json()).error||msg;
+ }catch{}
+ fail.textContent=msg;btn.disabled=false;btn.textContent='Avísame'});
+form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f?.classList.contains('bad'))show(f.querySelector('.e').id.slice(2))});
+</script>
+</body></html>

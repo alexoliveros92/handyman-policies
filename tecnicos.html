@@ -31,6 +31,7 @@ a{color:var(--teal)}
 .hero{background:var(--deep);color:#fff;padding:22px 0 64px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:44px}
 .top img{width:176px;height:auto;display:block}
+.top nav{display:flex;gap:clamp(16px,2.400vw,34px)}.top .home{padding:0}.top nav a{white-space:nowrap}@media(max-width:479px){.top nav a:first-child{display:none}}
 .top a{color:#fff;font-weight:600;font-size:15px;padding:10px 0}
 .grid{display:grid;gap:40px}
 h1{font-size:clamp(2.2rem,7vw,3.5rem)}
@@ -116,7 +117,7 @@ section{padding:84px 0}.get{padding-bottom:84px}}
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <div class="top"><img src="/logo-horizontal-reversed.svg" alt="YoArreglo"><a href="#preguntas">Preguntas</a></div>
+  <div class="top"><a href="/" class="home"><img src="/logo-horizontal-reversed.svg" alt="YoArreglo"></a><nav><a href="#preguntas">Preguntas</a><a href="/">Soy cliente</a></nav></div>
   <div class="grid">
     <div>
       <h1>Más trabajos para su oficio, directo en su teléfono</h1>
